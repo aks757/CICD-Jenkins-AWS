@@ -26,7 +26,7 @@ node {
             sudo npm install
             sudo npm run build
             sudo fuser -k 3000/tcp || true
-            nohup npm run start > nextjs.log 2>&1 &
+            JENKINS_NODE_COOKIE=dontKillMe BUILD_ID=dontKillMe nohup npm run start > nextjs.log 2>&1 &
         """
     }
 }
